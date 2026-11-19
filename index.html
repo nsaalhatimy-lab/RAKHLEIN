@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAKHLEIN — Property, Engineering & Construction (Kenya)</title>
+<style>
+:root{--navy:#062b3d;--green:#42a83f;--light:#f4f7f6;--text:#17313d;--muted:#6b7b82;--danger:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:var(--text);background:#f7faf9}
+header{background:#fff;border-bottom:1px solid #e4ece9;position:sticky;top:0;z-index:20}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:24px}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px;color:var(--navy);cursor:pointer}
+.logo span{color:var(--green)}
+nav{display:flex;gap:18px;flex:1}
+nav button{border:0;background:none;font-weight:700;color:var(--text);cursor:pointer;font-size:15px}
+nav button:hover{color:var(--green)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:800;cursor:pointer;font-size:14px;transition:opacity .15s}
+.btn:hover{opacity:.92}
+.primary{background:var(--green);color:#fff}
+.dark{background:var(--navy);color:#fff}
+.outline{background:#fff;border:1px solid #ccd9d5;color:var(--navy)}
+.danger-btn{background:#fff;border:1px solid #f0b4b0;color:var(--danger)}
+.menu-toggle{display:none;border:1px solid #ccd9d5;background:#fff;color:var(--navy);border-radius:9px;padding:9px 13px;font-size:18px;font-weight:800;cursor:pointer}
+.mobile-nav{display:none;background:#fff;border-bottom:1px solid #e4ece9;padding:12px 20px;flex-direction:column;gap:8px}
+.mobile-nav.open{display:flex}
+.mobile-nav button{border:0;background:#f7faf9;color:var(--navy);font-weight:700;padding:12px;border-radius:8px;text-align:left;cursor:pointer;font-size:15px}
+main{max-width:1180px;margin:auto}
+.hero{min-height:440px;padding:70px 25px;background:linear-gradient(90deg,rgba(4,38,53,.96),rgba(4,38,53,.78)),url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80') center/cover;border-radius:0 0 18px 18px;color:#fff}
+.hero h1{font-size:46px;max-width:700px;margin:0 0 15px}
+.hero p{font-size:18px;max-width:650px;line-height:1.6}
+.search{background:#fff;padding:10px;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap;max-width:950px;margin-top:24px}
+.search input,.search select{flex:1;min-width:145px;border:1px solid #e6eeeb;border-radius:8px;padding:11px;font-size:14px;outline:0;background:#fff}
+.section{padding:35px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e0e9e6;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #0a302012;display:flex;flex-direction:column}
+.card img{width:100%;height:175px;object-fit:cover}
+.cardbody{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.tag{display:inline-block;background:#e8f6e7;color:#227526;font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;margin-bottom:6px;width:fit-content}
+.tag.pending{background:#fff4e5;color:#9a5b00}
+.tag.featured{background:#e6f0ff;color:#124696;margin-left:4px}
+.price{font-size:20px;font-weight:900;color:var(--navy);margin:8px 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.cat{background:#fff;border:1px solid #dfe9e5;border-radius:12px;padding:20px;font-weight:800;cursor:pointer;transition:border-color .15s,transform .15s}
+.cat:hover{border-color:var(--green);transform:translateY(-2px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.page{display:none}
+.page.active{display:block}
+.detail{background:#fff;border-radius:14px;padding:24px;border:1px solid #e0e9e6}
+.detail img{width:100%;max-height:460px;object-fit:cover;border-radius:12px}
+.meta-pills{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pill{background:#f1f6f4;border:1px solid #dce6e2;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700}
+.form{background:#fff;padding:24px;border-radius:14px;border:1px solid #e0e9e6}
+.form label{font-weight:800;display:block;margin:14px 0 6px}
+.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #ccd9d5;border-radius:8px;font:inherit}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.checks label{font-weight:600;margin:0;display:flex;align-items:center;gap:8px;background:#f7faf9;padding:10px;border-radius:8px;border:1px solid #e0e9e6;cursor:pointer}
+.checks input{width:auto}
+.dash{display:grid;grid-template-columns:235px 1fr;gap:18px}
+.side{background:var(--navy);color:#fff;border-radius:14px;padding:15px;height:fit-content}
+.side button{display:block;width:100%;padding:12px;border:0;background:none;color:#fff;text-align:left;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:4px}
+.side button:hover{background:#17495c}
+.side button.active{background:var(--green);color:#fff}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#fff;padding:18px;border-radius:12px;border:1px solid #e0e9e6}
+.stat b{font-size:28px;color:var(--navy)}
+.notice{padding:14px;background:#edf8ed;border-left:4px solid var(--green);border-radius:6px;line-height:1.5}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:60;display:none;max-width:360px;font-weight:700;line-height:1.4}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list-item{padding:12px 0;border-bottom:1px solid #edf2f0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.list-item:last-child{border-bottom:0}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+.contact-card{background:#fff;border:1px solid #e0e9e6;border-radius:14px;padding:24px}
+.contact-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #edf2f0}
+.contact-item:last-child{border-bottom:0}
+.contact-item a{color:var(--navy);font-weight:700;text-decoration:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,24,34,.62);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:500px;width:100%;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+footer{margin-top:40px;background:var(--navy);color:#fff;padding:35px 20px}
+.footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.footer-grid a{color:#d8ece6;text-decoration:none;display:block;margin:6px 0;font-size:14px}
+@media(max-width:780px){
+  nav{display:none}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .hero h1{font-size:34px}
+  .two,.form-row,.dash,.contact-grid{grid-template-columns:1fr}
+  .actions .outline{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="show('home')">RAKH<span>LEIN</span></div>
+    <nav>
+      <button onclick="show('home')">Home</button>
+      <button onclick="show('property')">Property</button>
+      <button onclick="show('engineering')">Engineering</button>
+      <button onclick="show('construction')">Construction</button>
+      <button onclick="show('sell')">Sell Property</button>
+      <button onclick="show('contact')">Contact</button>
+    </nav>
+    <div class="actions" style="margin-left:auto">
+      <button class="btn outline" onclick="show('dashboard')">Dashboard</button>
+      <button class="btn primary" id="authBtn" onclick="show('login')">Sign Up / Login</button>
+      <button class="menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </div>
+  <div id="mobileNav" class="mobile-nav">
+    <button onclick="mobileGo('home')">🏠 Home</button>
+    <button onclick="mobileGo('property')">🌍 Property &amp; Land</button>
+    <button onclick="mobileGo('engineering')">📐 Engineering Services</button>
+    <button onclick="mobileGo('construction')">🏗️ Construction</button>
+    <button onclick="mobileGo('sell')">➕ Sell Property</button>
+    <button onclick="mobileGo('dashboard')">📊 My Dashboard</button>
+    <button onclick="mobileGo('contact')">📞 Contact Us</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <h1>Find. Design. Engineer. Build.</h1>
+      <p>RAKHLEIN connects property and land opportunities with professional civil &amp; structural engineering and construction services across Kenya.</p>
+      <div class="search">
+        <input id="homeSearch" placeholder="Search county, town, plot, villa or keyword..." onkeydown="if(event.key==='Enter')searchProp()">
+        <button class="btn primary" onclick="searchProp()">Search</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>What are you looking for?</h2>
+      <div class="categories">
+        <div class="cat" onclick="filterType('Land & Plots')">🌍 Land &amp; Plots</div>
+        <div class="cat" onclick="filterType('Apartments & Flats')">🏢 Apartments &amp; Flats</div>
+        <div class="cat" onclick="filterType('Houses & Villas')">🏡 Houses &amp; Villas</div>
+        <div class="cat" onclick="filterType('Beach & Coastal')">🌴 Beach &amp; Coastal</div>
+        <div class="cat" onclick="filterType('Commercial')">🏬 Commercial</div>
+        <div class="cat" onclick="show('engineering')">📐 Engineering Services</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Featured Properties &amp; Plots</h2>
+      <div id="featured" class="grid"></div>
+    </div>
+
+    <div class="section two">
+      <div class="card">
+        <div class="cardbody">
+          <div>
+            <h2>Sell your property or land</h2>
+            <p>List plots, apartments, houses or commercial property with tenure &amp; servicing details to reach verified buyers.</p>
+          </div>
+          <button class="btn primary" style="width:fit-content" onclick="show('sell')">List Your Property</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cardbody">
+          <div>
+            <h2>Engineering &amp; Construction</h2>
+            <p>Request architectural 2D &amp; 3D drawings, structural design, reinforced concrete design, pre-purchase site advice or project management.</p>
+          </div>
+          <button class="btn dark" style="width:fit-content" onclick="show('engineering')">Request a Service</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTY LISTINGS -->
+  <section id="property" class="page">
+    <div class="section">
+      <h1>Find Your Property or Land</h1>
+      <div class="search" style="max-width:none;border:1px solid #dbe6e2">
+        <input id="propSearch" placeholder="Search town, estate or keyword..." oninput="renderProperties()">
+        <select id="countyFilter" onchange="renderProperties()">
+          <option value="All Counties">All Counties</option>
+          <option value="Nairobi">Nairobi</option>
+          <option value="Mombasa">Mombasa</option>
+          <option value="Kwale">Kwale</option>
+          <option value="Kilifi">Kilifi</option>
+          <option value="Kiambu">Kiambu</option>
+        </select>
+        <select id="typeFilter" onchange="renderProperties()">
+          <option value="All Types">All Types</option>
+          <option value="Land & Plots">Land &amp; Plots</option>
+          <option value="Apartments & Flats">Apartments &amp; Flats</option>
+          <option value="Houses & Villas">Houses &amp; Villas</option>
+          <option value="Beach & Coastal">Beach &amp; Coastal</option>
+          <option value="Commercial">Commercial</option>
+        </select>
+        <select id="tenureFilter" onchange="renderProperties()">
+          <option value="All Tenures">All Tenures</option>
+          <option value="Freehold">Freehold</option>
+          <option value="Leasehold">Leasehold</option>
+        </select>
+        <input id="maxPriceFilter" type="number" placeholder="Max Price (KSh)" oninput="renderProperties()">
+        <button class="btn primary" onclick="renderProperties()">Filter</button>
+      </div>
+      <br>
+      <div id="properties" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- PROPERTY DETAIL -->
+  <section id="detail" class="page">
+    <div class="section">
+      <button class="btn outline" onclick="show('property')">← Back to Properties</button>
+      <br><br>
+      <div id="detailBox"></div>
+    </div>
+  </section>
+
+  <!-- SELL PROPERTY -->
+  <section id="sell" class="page">
+    <div class="section">
+      <h1>Sell Your Property or Land</h1>
+      <div class="notice">New listings enter <strong>Pending Review</strong> until approved by RAKHLEIN moderation. Sign in as <strong>Admin</strong> on the Login screen to test approving and verifying listings.</div>
+      <br>
+      <form class="form" onsubmit="submitListing(event)">
+        <div class="form-row">
+          <div>
+            <label>Listing Title *</label>
+            <input id="sellTitle" required placeholder="e.g. 0.5 Acre Prime Plot near Beach Road">
+          </div>
+          <div>
+            <label>Property Type *</label>
+            <select id="sellType">
+              <option value="Land & Plots">Land &amp; Plots</option>
+              <option value="Apartments & Flats">Apartments &amp; Flats</option>
+              <option value="Houses & Villas">Houses &amp; Villas</option>
+              <option value="Beach & Coastal">Beach &amp; Coastal</option>
+              <option value="Commercial">Commercial</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>County *</label>
+            <input id="sellCounty" required placeholder="e.g. Mombasa, Kwale, Kilifi, Nairobi">
+          </div>
+          <div>
+            <label>Town / Area / Estate *</label>
+            <input id="sellArea" required placeholder="e.g. Nyali, Diani, Kilimani">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Property / Plot Size *</label>
+            <input id="sellSize" required placeholder="e.g. 0.25 acres or 165 m²">
+          </div>
+          <div>
+            <label>Asking Price (KSh) *</label>
+            <input id="sellPrice" type="number" min="1" required placeholder="e.g. 6500000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Tenure / Title Type</label>
+            <select id="sellTenure">
+              <option value="Freehold">Freehold Title</option>
+              <option value="Leasehold">Leasehold Title</option>
+              <option value="Allotment / Transfer">Allotment / Under Transfer</option>
+            </select>
+          </div>
+          <div>
+            <label>Zoning / Land Use</label>
+            <select id="sellZoning">
+              <option value="Residential">Residential</option>
+              <option value="Commercial / Mixed-Use">Commercial / Mixed-Use</option>
+              <option value="Agricultural">Agricultural</option>
+              <option value="Coastal / Hospitality">Coastal / Hospitality</option>
+              <option value="Industrial">Industrial</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Infrastructure &amp; Access</label>
+        <div class="checks">
+          <label><input type="checkbox" name="srv" value="Tarmac / All-weather road"> Tarmac / All-weather road</label>
+          <label><input type="checkbox" name="srv" value="KPLC Power nearby"> KPLC Power nearby</label>
+          <label><input type="checkbox" name="srv" value="Water / Borehole access"> Water / Borehole access</label>
+          <label><input type="checkbox" name="srv" value="Beacons / Perimeter marked"> Beacons / Perimeter marked</label>
+        </div>
+
+        <label>Description *</label>
+        <textarea id="sellDesc" rows="4" required placeholder="Describe access roads, topography, proximity to landmarks, or building features..."></textarea>
+
+        <div class="form-row">
+          <div>
+            <label>Seller Name &amp; Phone / WhatsApp *</label>
+            <input id="sellContact" required placeholder="e.g. David Kamau — +254 7XX XXX XXX">
+          </div>
+          <div>
+            <label>Upload Cover Photo</label>
+            <input id="sellPhoto" type="file" accept="image/*">
+          </div>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-weight:700;margin-top:16px">
+          <input type="checkbox" id="sellBoost" style="width:auto">
+          Request Featured Listing Boost (KSh 2,500 via M-Pesa)
+        </label>
+        <br>
+        <button type="submit" class="btn primary">Submit for Verification</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ENGINEERING -->
+  <section id="engineering" class="page">
+    <div class="section">
+      <h1>Engineering Services</h1>
+      <p>Request professional architectural 2D/3D drawings, civil and structural engineering support across Kenya.</p>
+      <div class="grid">
+        <div class="card"><div class="cardbody"><div><h3>Architectural 2D &amp; 3D Drawings</h3><p>Floor plans, elevations, sections, county approval drawings, and photorealistic 3D architectural renders.</p></div><button class="btn primary" onclick="engineeringForm('Architectural 2D & 3D Drawings')">Request Quote</button></div></div>
+        <div class="card"><div class="cardbody"><div><h3>Structural Design &amp; Calculations</h3><p>Structural analysis, design calculations, member sizing, reinforcement detailing and technical solutions.</p></div><button class="btn primary" onclick="engineeringForm('Structural Design & Calculations')">Request Quote</button></div></div>
+        <div class="card"><div class="cardbody"><div><h3>Reinforced Concrete Design</h3><p>Foundations, beams, columns, slabs, retaining walls and other reinforced concrete elements.</p></div><button class="btn primary" onclick="engineeringForm('Reinforced Concrete Design')">Request Quote</button></div></div>
+        <div class="card"><div class="cardbody"><div><h3>Building Design &amp; Consultancy</h3><p>Practical building design, pre-purchase plot structural advice, drawings and construction support.</p></div><button class="btn primary" onclick="engineeringForm('Building Design & Consultancy')">Request Quote</button></div></div>
+        <div class="card"><div class="cardbody"><div><h3>Construction &amp; Project Management</h3><p>Planning, site coordination, quality control and end-to-end project delivery.</p></div><button class="btn primary" onclick="engineeringForm('Construction & Project Management')">Request Quote</button></div></div>
+      </div>
+      <br>
+      <div id="engForm"></div>
+    </div>
+  </section>
+
+  <!-- CONSTRUCTION -->
+  <section id="construction" class="page">
+    <div class="section">
+      <h1>Construction &amp; Project Management</h1>
+      <form class="form" onsubmit="submitConstruction(event)">
+        <h3>Start a Construction Project</h3>
+        <div class="form-row">
+          <div><label>Your Name &amp; Phone / WhatsApp *</label><input id="conContact" required placeholder="e.g. Peter Otieno — +254 7XX XXX XXX"></div>
+          <div><label>Project Location *</label><input id="conLoc" required placeholder="County / town / area"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Building Type *</label><input id="conType" required placeholder="e.g. 3-bedroom bungalow, apartments"></div>
+          <div><label>Number of Floors</label><input id="conFloors" placeholder="e.g. 2"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Approximate Floor Area (m²)</label><input id="conArea" placeholder="e.g. 220 m²"></div>
+          <div><label>Budget Range (KSh)</label><input id="conBudget" placeholder="e.g. KSh 8,000,000 – 12,000,000"></div>
+        </div>
+        <label>Project Description *</label>
+        <textarea id="conDesc" rows="4" required placeholder="Tell us about your plot status, drawings, timeline, and goals..."></textarea>
+        <br><br>
+        <button type="submit" class="btn primary">Request Assessment</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- LOGIN / REGISTER -->
+  <section id="login" class="page">
+    <div class="section">
+      <form class="form" style="max-width:520px;margin:auto" onsubmit="login(event)">
+        <h1 id="authHeading">Sign In to RAKHLEIN</h1>
+        <p class="muted">Connected to live Supabase Auth. Roles are enforced by your database <code>user_roles</code> table.</p>
+        <div id="registerFields" style="display:none">
+          <label>Full Name *</label>
+          <input type="text" id="loginName" placeholder="e.g. Amina Hassan">
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" id="loginPhone" placeholder="+254 7XX XXX XXX">
+        </div>
+        <label>Email *</label>
+        <input type="email" id="email" required placeholder="amina@example.co.ke">
+        <label>Password *</label>
+        <input type="password" id="loginPassword" required minlength="6" placeholder="••••••••">
+        <br><br>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="submit" id="authSubmitBtn" class="btn primary">Sign In</button>
+          <button type="button" id="toggleAuthModeBtn" class="btn outline" onclick="toggleAuthMode()">Need an account? Register</button>
+          <button type="button" class="btn danger-btn" onclick="logoutUser()">Sign Out</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="page">
+    <div class="section">
+      <h1>My RAKHLEIN Dashboard</h1>
+      <div class="dash">
+        <div class="side" id="dashSidebar"></div>
+        <div id="dashContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page">
+    <div class="section">
+      <h1>Contact RAKHLEIN</h1>
+      <p class="muted">Reach out for property &amp; land listings, structural/civil engineering quotes, or construction management across Kenya.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="margin-top:0">Direct Channels</h3>
+          <div class="contact-item"><div>📞</div><div><div class="muted">Phone / Calls (Kenya)</div><a href="tel:+254180999999">+254 180 999 999</a><br><a href="tel:+254181999999">+254 181 999 999</a></div></div>
+          <div class="contact-item"><div>💬</div><div><div class="muted">WhatsApp Desk</div><a href="https://wa.me/254180999999?text=Hello%20RAKHLEIN%2C%20I%20would%20like%20to%20enquire%20about%20property%20or%20engineering%20services." target="_blank" rel="noopener">Chat on WhatsApp (+254 180 999 999)</a><br><a href="https://wa.me/254181999999?text=Hello%20RAKHLEIN%2C%20I%20would%20like%20to%20enquire%20about%20property%20or%20engineering%20services." target="_blank" rel="noopener">Chat on WhatsApp (+254 181 999 999)</a></div></div>
+          <div class="contact-item"><div>✉️</div><div><div class="muted">Email</div><a href="mailto:info@rakhlein.com">info@rakhlein.com</a><br><a href="mailto:consulting@rakhlein.com">consulting@rakhlein.com</a></div></div>
+          <div class="contact-item"><div>📍</div><div><div class="muted">Coverage</div><strong>Nairobi, Mombasa, Kwale, Kilifi &amp; Nationwide (Kenya)</strong></div></div>
+        </div>
+
+        <form class="form" onsubmit="submitGeneralContact(event)">
+          <h3 style="margin-top:0">Send a Quick Message</h3>
+          <div class="form-row">
+            <div><label>Your Name *</label><input id="msgName" required placeholder="e.g. Samuel Mwangi"></div>
+            <div><label>Phone / WhatsApp *</label><input id="msgPhone" required placeholder="+254 7XX XXX XXX"></div>
+          </div>
+          <label>Department</label>
+          <select id="msgDept">
+            <option value="Property & Land Enquiries">Property &amp; Land Enquiries</option>
+            <option value="Engineering & Structural Consulting">Engineering &amp; Structural Consulting</option>
+            <option value="Construction & Project Management">Construction &amp; Project Management</option>
+            <option value="Partnerships / Agent Listings">Partnerships / Agent Listings</option>
+          </select>
+          <label>Message *</label>
+          <textarea id="msgBody" rows="4" required placeholder="How can RAKHLEIN help you?"></textarea>
+          <br><br>
+          <button type="submit" class="btn primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ENQUIRY / VIEWING BOOKING MODAL -->
+<div id="enquiryModal" class="modal-backdrop" onclick="if(event.target===this)closeEnquiryModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle" style="margin:0">Request Viewing</h3>
+      <button class="btn outline" style="padding:6px 10px" onclick="closeEnquiryModal()">✕</button>
+    </div>
+    <p id="modalSubtitle" class="muted"></p>
+    <form class="form" style="padding:0;border:0" onsubmit="submitPropertyEnquiry(event)">
+      <label>Full Name *</label>
+      <input id="enqName" required placeholder="e.g. Grace Wanjiku">
+      <label>Phone / WhatsApp *</label>
+      <input id="enqPhone" required placeholder="+254 7XX XXX XXX">
+      <label id="enqDateLabel">Preferred Viewing Date</label>
+      <input id="enqDate" type="date">
+      <label>Notes / Questions *</label>
+      <textarea id="enqNotes" rows="3" required placeholder="Ask about title search status, access, or viewing time..."></textarea>
+      <br><br>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn outline" onclick="closeEnquiryModal()">Cancel</button>
+        <button type="submit" class="btn primary">Send Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h2 style="margin-top:0">RAKH<span style="color:var(--green)">LEIN</span></h2>
+      <p style="color:#d8ece6;line-height:1.6">Property | Engineering | Construction | Sustainability</p>
+      <p style="color:#9eb8b0;font-size:13px">Kenya</p>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Quick Links</h4>
+      <a href="#" onclick="show('property');return false">Browse Property &amp; Land</a>
+      <a href="#" onclick="show('sell');return false">Sell Your Property</a>
+      <a href="#" onclick="show('engineering');return false">Engineering Services</a>
+      <a href="#" onclick="show('construction');return false">Construction Management</a>
+      <a href="#" onclick="show('contact');return false">Contact Us</a>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Contact &amp; Consulting</h4>
+      <a href="tel:+254180999999">📞 +254 180 999 999</a>
+      <a href="tel:+254181999999">📞 +254 181 999 999</a>
+      <a href="https://wa.me/254180999999" target="_blank" rel="noopener">💬 WhatsApp: +254 180 999 999</a>
+      <a href="mailto:info@rakhlein.com">✉️ info@rakhlein.com</a>
+      <a href="mailto:consulting@rakhlein.com">📐 consulting@rakhlein.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const STORAGE_KEY = 'rakhlein_state_v5';
+
+const defaultProperties = [
+  { id: 'prop-1', name: '3 Bedroom Apartment', type: 'Apartments & Flats', county: 'Mombasa', loc: 'Nyali, Mombasa', priceNum: 18500000, price: 'KSh 18,500,000', size: '165 m²', tenure: 'Leasehold', zoning: 'Residential', servicing: 'Mains water, sewer & tarmac access', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80', verified: true, featured: true, status: 'approved', desc: 'Modern apartment in a prime coastal location, suitable for living or investment.' },
+  { id: 'prop-2', name: '0.25 Acre Plot', type: 'Land & Plots', county: 'Kwale', loc: 'Diani, Kwale', priceNum: 6500000, price: 'KSh 6,500,000', size: '0.25 acres', tenure: 'Freehold', zoning: 'Residential / Mixed-Use', servicing: 'All-weather road & nearby KPLC power', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80', verified: false, featured: true, status: 'approved', desc: 'Residential/investment plot with strong development potential.' },
+  { id: 'prop-3', name: '4 Bedroom Villa', type: 'Houses & Villas', county: 'Nairobi', loc: 'Kilimani, Nairobi', priceNum: 42000000, price: 'KSh 42,000,000', size: '350 m²', tenure: 'Freehold', zoning: 'Residential', servicing: 'Borehole/mains water & gated estate security', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80', verified: true, featured: true, status: 'approved', desc: 'Contemporary family villa in a secure residential neighbourhood.' },
+  { id: 'prop-4', name: 'Commercial Space', type: 'Commercial', county: 'Nairobi', loc: 'Westlands, Nairobi', priceNum: 85000000, price: 'KSh 85,000,000', size: '520 m²', tenure: 'Leasehold', zoning: 'Commercial / Mixed-Use', servicing: 'High-speed fibre, backup generator & parking', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80', verified: true, featured: true, status: 'approved', desc: 'Modern commercial property suitable for offices, retail or mixed use.' },
+  { id: 'prop-5', name: 'Beach Villa', type: 'Beach & Coastal', county: 'Kilifi', loc: 'Watamu, Kilifi', priceNum: 55000000, price: 'KSh 55,000,000', size: '420 m²', tenure: 'Leasehold', zoning: 'Coastal / Hospitality', servicing: 'Private access & coastal utility connection', img: 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80', verified: true, featured: false, status: 'approved', desc: 'Coastal villa opportunity near the beach.' },
+  { id: 'prop-6', name: '1 Acre Development Land', type: 'Land & Plots', county: 'Kilifi', loc: 'Kilifi, Kenya', priceNum: 12000000, price: 'KSh 12,000,000', size: '1 acre', tenure: 'Freehold', zoning: 'Residential / Mixed-Use', servicing: 'Graded road access, beacons marked & grid power nearby', img: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80', verified: false, featured: false, status: 'approved', desc: 'Spacious land parcel suitable for residential subdivision or investment development.' }
+];
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && Array.isArray(saved.properties)) return saved;
+  } catch (e) {}
+  return {
+    userName: 'Guest Member',
+    userEmail: 'client@rakhlein.co.ke',
+    userRole: 'client',
+    properties: defaultProperties,
+    savedIds: ['prop-2'],
+    enquiries: [
+      { id: 'RKH-1042', type: 'Viewing Request', item: '3 Bedroom Apartment — Nyali, Mombasa', date: 'Sample' },
+      { id: 'RKH-1088', type: 'Engineering Quote', item: 'Structural Design & Calculations — Mombasa', date: 'Sample' }
+    ],
+    projects: [
+      { id: 'PRJ-201', title: 'Structural Design & Calculations — Coastal Plot', status: 'Under Review', date: 'Sample' }
+    ]
+  };
+}
+
+let state = loadState();
+let modalContext = { type: 'Viewing Request', propertyTitle: '' };
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function formatKSh(num) {
+  return 'KSh ' + Number(num || 0).toLocaleString('en-KE');
+}
+
+function notify(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+function mobileGo(pageId) {
+  document.getElementById('mobileNav').classList.remove('open');
+  show(pageId);
+}
+
+function show(id) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'property') renderProperties();
+  if (id === 'dashboard') renderDashboard('overview');
+}
+
+function card(p) {
+  const isSaved = state.savedIds.includes(p.id);
+  const statusTag = p.status === 'pending_review'
+    ? `<span class="tag pending">PENDING REVIEW</span>`
+    : `<span class="tag">${p.verified ? 'RAKHLEIN VERIFIED' : 'VERIFICATION IN PROGRESS'}</span>`;
+  const featuredTag = p.featured ? `<span class="tag featured">FEATURED</span>` : '';
+
+  return `
+    <div class="card">
+      <img src="${p.img}" alt="${p.name}">
+      <div class="cardbody">
+        <div>
+          <div>${statusTag}${featuredTag}</div>
+          <h3 style="margin:6px 0">${p.name}</h3>
+          <div class="muted">📍 ${p.loc}</div>
+          <p class="price">${p.price}</p>
+          <p class="muted">📐 ${p.size} • ${p.tenure || 'Title TBD'}</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn primary" onclick="detail('${p.id}')">View Property</button>
+          <button class="btn outline" onclick="toggleSave('${p.id}')">${isSaved ? '♥ Saved' : '♡ Save'}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function visibleListings() {
+  // Public sees approved listings + seller's own pending submissions; admins see all
+  if (state.userRole === 'admin') return state.properties;
+  return state.properties.filter(p => p.status === 'approved' || p.ownerEmail === state.userEmail);
+}
+
+function renderFeatured() {
+  const list = visibleListings();
+  const featured = list.filter(p => p.featured).slice(0, 4);
+  const chosen = featured.length ? featured : list.slice(0, 4);
+  document.getElementById('featured').innerHTML = chosen.map(card).join('');
+}
+
+function renderProperties() {
+  const q = (document.getElementById('propSearch')?.value || '').toLowerCase().trim();
+  const c = document.getElementById('countyFilter')?.value || 'All Counties';
+  const t = document.getElementById('typeFilter')?.value || 'All Types';
+  const tenure = document.getElementById('tenureFilter')?.value || 'All Tenures';
+  const maxPrice = Number(document.getElementById('maxPriceFilter')?.value || 0);
+
+  const arr = visibleListings().filter(p => {
+    const matchCounty = c === 'All Counties' || (p.county || '').toLowerCase() === c.toLowerCase();
+    const matchType = t === 'All Types' || p.type === t;
+    const matchTenure = tenure === 'All Tenures' || (p.tenure || '').toLowerCase() === tenure.toLowerCase();
+    const matchPrice = !maxPrice || (p.priceNum || 0) <= maxPrice;
+    const hay = `${p.name} ${p.loc} ${p.county || ''} ${p.type} ${p.tenure || ''} ${p.zoning || ''} ${p.desc}`.toLowerCase();
+    return matchCounty && matchType && matchTenure && matchPrice && (!q || hay.includes(q));
+  });
+
+  document.getElementById('properties').innerHTML = arr.map(card).join('') || '<p>No properties or plots match your filters.</p>';
+}
+
+function detail(id) {
+  const p = state.properties.find(x => x.id === id);
+  if (!p) return;
+  const isSaved = state.savedIds.includes(p.id);
+  const statusTag = p.status === 'pending_review'
+    ? `<span class="tag pending">PENDING RAKHLEIN REVIEW</span>`
+    : `<span class="tag">${p.verified ? 'RAKHLEIN VERIFIED' : 'VERIFICATION IN PROGRESS'}</span>`;
+
+  document.getElementById('detailBox').innerHTML = `
+    <div class="detail">
+      <img src="${p.img}" alt="${p.name}"><br><br>
+      ${statusTag}
+      <h1 style="margin:10px 0 6px">${p.name}</h1>
+      <h2 style="margin:0 0 12px;color:var(--navy)">${p.price}</h2>
+      <div class="meta-pills">
+        <span class="pill">📍 ${p.loc}</span>
+        <span class="pill">📐 ${p.size}</span>
+        <span class="pill">📜 Tenure: ${p.tenure || 'Specify'}</span>
+        <span class="pill">🗺️ Zoning: ${p.zoning || 'Specify'}</span>
+      </div>
+      <p><strong>Access &amp; Servicing:</strong> ${p.servicing || 'Confirm during site visit'}</p>
+      <p>${p.desc}</p>
+      <div class="notice">
+        <strong>Due-Diligence Notice:</strong> Buyers should conduct independent Ministry of Lands title searches, survey/beacon verification, and legal checks before completing any payment.
+      </div>
+      <br>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" onclick="openEnquiryModal('Seller Enquiry', '${p.name.replace(/'/g, "\'")} (${p.loc})')">Contact Seller</button>
+        <button class="btn dark" onclick="openEnquiryModal('Viewing Request', '${p.name.replace(/'/g, "\'")} (${p.loc})')">Request Viewing</button>
+        <button class="btn outline" onclick="toggleSave('${p.id}'); detail('${p.id}')">${isSaved ? '♥ Saved' : '♡ Save Property'}</button>
+      </div>
+    </div>`;
+  show('detail');
+}
+
+function openEnquiryModal(type, propertyTitle) {
+  modalContext = { type, propertyTitle };
+  document.getElementById('modalTitle').textContent = type;
+  document.getElementById('modalSubtitle').textContent = propertyTitle;
+  document.getElementById('enqDateLabel').style.display = type === 'Viewing Request' ? 'block' : 'none';
+  document.getElementById('enqDate').style.display = type === 'Viewing Request' ? 'block' : 'none';
+  document.getElementById('enquiryModal').classList.add('open');
+}
+
+function closeEnquiryModal() {
+  document.getElementById('enquiryModal').classList.remove('open');
+}
+
+async function submitPropertyEnquiry(e) {
+  e.preventDefault();
+  const name = document.getElementById('enqName').value.trim();
+  const phone = document.getElementById('enqPhone').value.trim();
+  const dateVal = document.getElementById('enqDate').value || null;
+  const notes = document.getElementById('enqNotes').value.trim();
+  const extra = dateVal ? ` • Preferred Date: ${dateVal}` : '';
+
+  if (window.sb) {
+    await window.sb.from('enquiries').insert([{
+      user_id: state.userId || null,
+      enquiry_type: modalContext.type,
+      sender_name: name,
+      sender_phone: phone,
+      sender_email: state.userEmail || null,
+      preferred_date: dateVal,
+      item_summary: modalContext.propertyTitle,
+      message: notes
+    }]);
+  }
+  recordEnquiry(modalContext.type, `${modalContext.propertyTitle} — ${name} (${phone})${extra}`);
+  e.target.reset();
+  closeEnquiryModal();
+}
+
+function toggleSave(id) {
+  const idx = state.savedIds.indexOf(id);
+  if (idx >= 0) {
+    state.savedIds.splice(idx, 1);
+    notify('Removed from saved properties.');
+  } else {
+    state.savedIds.push(id);
+    notify('Saved to My RAKHLEIN dashboard.');
+  }
+  saveState();
+  renderFeatured();
+  if (document.getElementById('property').classList.contains('active')) renderProperties();
+}
+
+function recordEnquiry(type, item) {
+  const ref = 'RKH-' + Math.floor(1000 + Math.random() * 9000);
+  state.enquiries.unshift({ id: ref, type, item, date: 'Just now' });
+  saveState();
+  notify(`${type} submitted (Ref: ${ref}). Logged in your dashboard.`);
+}
+
+function filterType(t) {
+  show('property');
+  document.getElementById('typeFilter').value = t;
+  renderProperties();
+}
+
+function searchProp() {
+  show('property');
+  document.getElementById('propSearch').value = document.getElementById('homeSearch').value;
+  renderProperties();
+}
+
+async function submitListing(e) {
+  e.preventDefault();
+  if (!window.sb) return notify('Connecting to database...');
+  const { data: { user } } = await window.sb.auth.getUser();
+  if (!user) {
+    notify('Please sign in or register before submitting a property listing.');
+    return show('login');
+  }
+
+  const title = document.getElementById('sellTitle').value.trim();
+  const type = document.getElementById('sellType').value;
+  const county = document.getElementById('sellCounty').value.trim();
+  const area = document.getElementById('sellArea').value.trim();
+  const size = document.getElementById('sellSize').value.trim();
+  const priceNum = Number(document.getElementById('sellPrice').value);
+  const tenure = document.getElementById('sellTenure').value;
+  const zoning = document.getElementById('sellZoning').value;
+  const sellerContact = document.getElementById('sellContact').value.trim();
+  const desc = document.getElementById('sellDesc').value.trim();
+
+  const checkedServices = Array.from(document.querySelectorAll('input[name="srv"]:checked')).map(c => c.value);
+  const servicing = checkedServices.length ? checkedServices.join(', ') : 'Confirm on site';
+
+  let coverUrl = type === 'Land & Plots'
+    ? 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80'
+    : 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80';
+
+  const fileInput = document.getElementById('sellPhoto');
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    const ext = file.name.split('.').pop();
+    const path = `${user.id}/${Date.now()}.${ext}`;
+    const { error: upErr } = await window.sb.storage.from('property-images').upload(path, file);
+    if (upErr) return notify('Photo upload error: ' + upErr.message);
+    const { data: pub } = window.sb.storage.from('property-images').getPublicUrl(path);
+    coverUrl = pub.publicUrl;
+  }
+
+  const { error } = await window.sb.from('listings').insert([{
+    seller_id: user.id,
+    name: title,
+    property_type: type,
+    county,
+    loc: `${area}, ${county}`,
+    price_kes: priceNum,
+    size_label: size,
+    tenure,
+    zoning,
+    servicing,
+    seller_contact: sellerContact,
+    description: desc,
+    cover_image_url: coverUrl
+  }]);
+
+  if (error) return notify('Listing error: ' + error.message);
+
+  e.target.reset();
+  await window.refreshLiveListings();
+  notify('Listing saved to live database as Pending Review!');
+  show('dashboard');
+}
+
+function engineeringForm(service) {
+  document.getElementById('engForm').innerHTML = `
+    <form class="form" onsubmit="submitEng(event, '${service}')">
+      <h2>${service}</h2>
+      <div class="form-row">
+        <div><label>Your Name &amp; Phone / WhatsApp *</label><input id="engContact" required placeholder="e.g. Jane Mwangi — +254 7XX XXX XXX"></div>
+        <div><label>Project Location *</label><input id="engLoc" required placeholder="County / town / area"></div>
+      </div>
+      <div class="form-row">
+        <div><label>Project Type</label><input id="engType" placeholder="Residential / commercial / plot / infrastructure"></div>
+        <div><label>Number of Floors</label><input id="engFloors" placeholder="e.g. 2 or N/A (plot)"></div>
+      </div>
+      <label>Approximate Floor / Plot Area (m² or acres)</label>
+      <input id="engArea" placeholder="e.g. 240 m² or 0.5 acres">
+      <label>Requirements *</label>
+      <textarea id="engReq" rows="4" required placeholder="Describe your structural, soil, or design requirements"></textarea>
+      <br><br>
+      <button type="submit" class="btn primary">Request Quote</button>
+    </form>`;
+  document.getElementById('engForm').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function submitEng(e, service) {
+  e.preventDefault();
+  const contact = document.getElementById('engContact').value.trim();
+  const loc = document.getElementById('engLoc').value.trim();
+  const projectType = document.getElementById('engType').value.trim();
+  const floors = document.getElementById('engFloors').value.trim();
+  const area = document.getElementById('engArea').value.trim();
+  const reqText = document.getElementById('engReq').value.trim();
+  const category = service.includes('Architectural') ? 'architecture' : 'engineering';
+
+  if (window.sb) {
+    await window.sb.from('service_projects').insert([{
+      user_id: state.userId || null,
+      category,
+      service_name: service,
+      client_name_phone: contact,
+      client_email: state.userEmail || null,
+      location: loc,
+      project_type: projectType,
+      floors,
+      area_label: area,
+      requirements: reqText
+    }]);
+  }
+  const ref = 'PRJ-' + Math.floor(100 + Math.random() * 900);
+  state.projects.unshift({ id: ref, title: `${service} — ${loc}`, status: 'Quote Requested', date: 'Just now' });
+  recordEnquiry('Engineering Quote', `${service} — ${loc}`);
+  document.getElementById('engForm').innerHTML = `<div class="notice"><strong>Request Received (${ref}):</strong> Saved to live database for <strong>${service}</strong> in <strong>${loc}</strong>.</div>`;
+}
+
+async function submitConstruction(e) {
+  e.preventDefault();
+  const contact = document.getElementById('conContact').value.trim();
+  const loc = document.getElementById('conLoc').value.trim();
+  const type = document.getElementById('conType').value.trim();
+  const floors = document.getElementById('conFloors').value.trim();
+  const area = document.getElementById('conArea').value.trim();
+  const budget = document.getElementById('conBudget').value.trim();
+  const desc = document.getElementById('conDesc').value.trim();
+
+  if (window.sb) {
+    await window.sb.from('service_projects').insert([{
+      user_id: state.userId || null,
+      category: 'construction',
+      service_name: 'Construction & Project Management',
+      client_name_phone: contact,
+      client_email: state.userEmail || null,
+      location: loc,
+      project_type: type,
+      floors,
+      area_label: area,
+      budget_label: budget,
+      requirements: desc
+    }]);
+  }
+  const ref = 'CON-' + Math.floor(100 + Math.random() * 900);
+  state.projects.unshift({ id: ref, title: `Construction: ${type} — ${loc}`, status: 'Assessment Requested', date: 'Just now' });
+  recordEnquiry('Construction Assessment', `${type} — ${loc}`);
+  e.target.reset();
+}
+
+async function submitGeneralContact(e) {
+  e.preventDefault();
+  const name = document.getElementById('msgName').value.trim();
+  const phone = document.getElementById('msgPhone').value.trim();
+  const dept = document.getElementById('msgDept').value;
+  const body = document.getElementById('msgBody').value.trim();
+
+  if (window.sb) {
+    await window.sb.from('enquiries').insert([{
+      user_id: state.userId || null,
+      enquiry_type: 'General Contact',
+      sender_name: name,
+      sender_phone: phone,
+      sender_email: state.userEmail || null,
+      item_summary: dept,
+      message: body
+    }]);
+  }
+  recordEnquiry('General Contact', `${dept} — from ${name}`);
+  e.target.reset();
+}
+
+let isRegisterMode = false;
+function toggleAuthMode() {
+  isRegisterMode = !isRegisterMode;
+  document.getElementById('registerFields').style.display = isRegisterMode ? 'block' : 'none';
+  document.getElementById('authHeading').textContent = isRegisterMode ? 'Create RAKHLEIN Account' : 'Sign In to RAKHLEIN';
+  document.getElementById('authSubmitBtn').textContent = isRegisterMode ? 'Register Account' : 'Sign In';
+  document.getElementById('toggleAuthModeBtn').textContent = isRegisterMode ? 'Already registered? Sign In' : 'Need an account? Register';
+}
+
+async function login(e) {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if (!window.sb) return notify('Connecting to Supabase... try again in a second.');
+
+  if (isRegisterMode) {
+    const fullName = document.getElementById('loginName').value.trim();
+    const phone = document.getElementById('loginPhone').value.trim();
+    const { data, error } = await window.sb.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName, phone } }
+    });
+    if (error) return notify('Registration error: ' + error.message);
+    if (data.session) {
+      notify('Account created and signed in!');
+      show('dashboard');
+    } else {
+      notify('Account created! Check your email to confirm before signing in.');
+      toggleAuthMode();
+    }
+  } else {
+    const { error } = await window.sb.auth.signInWithPassword({ email, password });
+    if (error) return notify('Sign-in error: ' + error.message);
+    notify('Signed in successfully!');
+    show('dashboard');
+  }
+}
+
+async function logoutUser() {
+  if (window.sb) await window.sb.auth.signOut();
+  notify('Signed out.');
+  show('home');
+}
+
+async function toggleApproveListing(id) {
+  const p = state.properties.find(x => x.id === id);
+  if (!p) return;
+  const nextStatus = p.status === 'pending_review' ? 'approved' : 'pending_review';
+  if (window.sb && id.length > 12) {
+    const { error } = await window.sb.from('listings').update({ status: nextStatus }).eq('id', id);
+    if (error) return notify('Admin update failed: ' + error.message);
+  }
+  p.status = nextStatus;
+  saveState();
+  renderFeatured();
+  renderDashboard('admin');
+  notify(nextStatus === 'approved' ? `Approved "${p.name}".` : `Moved "${p.name}" to Pending Review.`);
+}
+
+async function toggleVerifyBadge(id) {
+  const p = state.properties.find(x => x.id === id);
+  if (!p) return;
+  const nextVerified = !p.verified;
+  const nextStatus = nextVerified ? 'approved' : p.status;
+  if (window.sb && id.length > 12) {
+    const { error } = await window.sb.from('listings').update({ verified: nextVerified, status: nextStatus }).eq('id', id);
+    if (error) return notify('Admin update failed: ' + error.message);
+  }
+  p.verified = nextVerified;
+  p.status = nextStatus;
+  saveState();
+  renderFeatured();
+  renderDashboard('admin');
+  notify(nextVerified ? 'Granted RAKHLEIN VERIFIED badge.' : 'Removed verified badge.');
+}
+
+async function toggleFeaturedBadge(id) {
+  const p = state.properties.find(x => x.id === id);
+  if (!p) return;
+  const nextFeatured = !p.featured;
+  if (window.sb && id.length > 12) {
+    const { error } = await window.sb.from('listings').update({ featured: nextFeatured }).eq('id', id);
+    if (error) return notify('Admin update failed: ' + error.message);
+  }
+  p.featured = nextFeatured;
+  saveState();
+  renderFeatured();
+  renderDashboard('admin');
+}
+
+async function deleteListing(id) {
+  if (window.sb && id.length > 12) {
+    const { error } = await window.sb.from('listings').delete().eq('id', id);
+    if (error) return notify('Delete failed: ' + error.message);
+  }
+  const idx = state.properties.findIndex(x => x.id === id);
+  if (idx !== -1) state.properties.splice(idx, 1);
+  state.savedIds = state.savedIds.filter(x => x !== id);
+  saveState();
+  renderFeatured();
+  renderDashboard('admin');
+  notify('Listing deleted.');
+}
+
+function renderDashboard(tab = 'overview') {
+  const sidebar = document.getElementById('dashSidebar');
+  const adminBtn = state.userRole === 'admin'
+    ? `<button data-tab="admin" style="border-top:1px solid #1e5266;margin-top:8px;padding-top:14px">🛡️ Admin Moderation</button>`
+    : '';
+
+  sidebar.innerHTML = `
+    <button data-tab="overview">🏠 Overview</button>
+    <button data-tab="saved">❤️ Saved Properties</button>
+    <button data-tab="enquiries">📩 Enquiries &amp; Quotes</button>
+    <button data-tab="viewings">📅 Viewings</button>
+    <button data-tab="mine">🏡 My Listings</button>
+    <button data-tab="projects">📐 Eng. &amp; Construction</button>
+    ${adminBtn}
+  `;
+
+  sidebar.querySelectorAll('button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+    btn.onclick = () => renderDashboard(btn.dataset.tab);
+  });
+
+  const savedProps = state.properties.filter(p => state.savedIds.includes(p.id));
+  const myProps = state.properties.filter(p => p.ownerEmail === state.userEmail);
+  const viewings = state.enquiries.filter(e => e.type.toLowerCase().includes('viewing'));
+
+  let sectionHtml = '';
+  if (tab === 'saved') {
+    sectionHtml = `<h3>Saved Properties (${savedProps.length})</h3>` +
+      (savedProps.length ? `<div class="grid">${savedProps.map(card).join('')}</div>` : `<p class="muted">No saved properties yet.</p>`);
+  } else if (tab === 'mine') {
+    sectionHtml = `<h3>My Submitted Listings (${myProps.length})</h3>` +
+      (myProps.length ? `<div class="grid">${myProps.map(card).join('')}</div>` : `<p class="muted">No submitted listings yet.</p>`);
+  } else if (tab === 'enquiries') {
+    sectionHtml = `<h3>Enquiries &amp; Quotes (${state.enquiries.length})</h3>` +
+      state.enquiries.map(e => `<div class="list-item"><div><strong>${e.id}</strong> — ${e.type}: ${e.item}</div><span class="muted">${e.date}</span></div>`).join('');
+  } else if (tab === 'viewings') {
+    sectionHtml = `<h3>Viewing Requests (${viewings.length})</h3>` +
+      (viewings.length ? viewings.map(e => `<div class="list-item"><div><strong>${e.id}</strong> — ${e.item}</div><span class="muted">${e.date}</span></div>`).join('') : `<p class="muted">No viewing requests yet.</p>`);
+  } else if (tab === 'projects') {
+    sectionHtml = `<h3>Engineering &amp; Construction Projects (${state.projects.length})</h3>` +
+      state.projects.map(p => `<div class="list-item"><div><strong>${p.id}</strong> — ${p.title}</div><span class="tag">${p.status}</span></div>`).join('');
+  } else if (tab === 'admin' && state.userRole === 'admin') {
+    const pendingCount = state.properties.filter(p => p.status === 'pending_review').length;
+    sectionHtml = `
+      <h3>Admin Verification &amp; Moderation (${state.properties.length} Total • ${pendingCount} Pending)</h3>
+      <p class="muted">Approve pending submissions, verify titles/details, or feature priority listings.</p>
+      ` + state.properties.map(p => `
+        <div class="list-item">
+          <div>
+            <strong>${p.name}</strong> <span class="muted">(${p.loc} • ${p.price})</span><br>
+            <span class="tag ${p.status === 'pending_review' ? 'pending' : ''}">${p.status === 'pending_review' ? 'PENDING REVIEW' : 'APPROVED'}</span>
+            <span class="tag">${p.verified ? 'VERIFIED' : 'UNVERIFIED'}</span>
+            ${p.featured ? '<span class="tag featured">FEATURED</span>' : ''}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn ${p.status === 'pending_review' ? 'primary' : 'outline'}" onclick="toggleApproveListing('${p.id}')">${p.status === 'pending_review' ? '✓ Approve' : 'Unapprove'}</button>
+            <button class="btn ${p.verified ? 'dark' : 'outline'}" onclick="toggleVerifyBadge('${p.id}')">${p.verified ? '★ Verified' : '☆ Mark Verified'}</button>
+            <button class="btn outline" onclick="toggleFeaturedBadge('${p.id}')">${p.featured ? 'Unfeature' : 'Feature'}</button>
+            <button class="btn danger-btn" onclick="deleteListing('${p.id}')">Delete</button>
+          </div>
+        </div>`).join('');
+  } else {
+    sectionHtml = `
+      <h3>Welcome, ${state.userName} (${state.userEmail})</h3>
+      <p class="muted">Role: <strong>${state.userRole.toUpperCase()}</strong> • Recent activity:</p>
+      ${state.enquiries.slice(0, 5).map(e => `<div class="list-item"><div><strong>${e.id}</strong> — ${e.type}: ${e.item}</div><span class="muted">${e.date}</span></div>`).join('')}`;
+  }
+
+  document.getElementById('dashContent').innerHTML = `
+    <div class="statgrid">
+      <div class="stat"><div class="muted">Saved</div><b>${savedProps.length}</b></div>
+      <div class="stat"><div class="muted">Enquiries</div><b>${state.enquiries.length}</b></div>
+      <div class="stat"><div class="muted">Projects</div><b>${state.projects.length}</b></div>
+    </div><br>
+    <div class="card"><div class="cardbody">${sectionHtml}</div></div>`;
+}
+
+renderFeatured();
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://pzzuiaweelcaljxrydeu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_hEyjeg7jmRvx2CgipuIvCw_zUrP7pHz';
+
+window.sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// Sync live Supabase session & approved listings on load
+async function initLiveSupabase() {
+  try {
+    const { data: { session } } = await window.sb.auth.getSession();
+    if (session?.user) {
+      await syncUserSession(session.user);
+    }
+
+    window.sb.auth.onAuthStateChange(async (_event, newSession) => {
+      if (newSession?.user) {
+        await syncUserSession(newSession.user);
+      } else {
+        state.userName = 'Guest Member';
+        state.userEmail = '';
+        state.userRole = 'client';
+        state.userId = null;
+        document.getElementById('authBtn').textContent = 'Sign Up / Login';
+        renderFeatured();
+      }
+    });
+
+    await refreshLiveListings();
+  } catch (err) {
+    console.warn('Supabase sync notice:', err.message);
+  }
+}
+
+async function syncUserSession(user) {
+  state.userId = user.id;
+  state.userEmail = user.email || '';
+  const { data: profile } = await window.sb.from('profiles').select('full_name').eq('id', user.id).maybeSingle();
+  const { data: roleRow } = await window.sb.from('user_roles').select('role').eq('user_id', user.id).maybeSingle();
+  state.userName = profile?.full_name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Member';
+  state.userRole = roleRow?.role || 'client';
+  document.getElementById('authBtn').textContent = state.userName + (state.userRole === 'admin' ? ' (Admin)' : '');
+  saveState();
+  renderFeatured();
+}
+
+window.refreshLiveListings = async function() {
+  const { data, error } = await window.sb
+    .from('listings')
+    .select('*')
+    .order('featured', { ascending: false })
+    .order('created_at', { ascending: false });
+
+  if (!error && Array.isArray(data) && data.length > 0) {
+    state.properties = data.map(row => ({
+      id: row.id,
+      name: row.name,
+      type: row.property_type,
+      county: row.county,
+      loc: row.loc,
+      priceNum: Number(row.price_kes),
+      price: formatKSh(row.price_kes),
+      size: row.size_label,
+      tenure: row.tenure,
+      zoning: row.zoning,
+      servicing: row.servicing,
+      img: row.cover_image_url || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+      verified: row.verified,
+      featured: row.featured,
+      status: row.status,
+      ownerId: row.seller_id,
+      desc: row.description
+    }));
+    saveState();
+    renderFeatured();
+    if (document.getElementById('property').classList.contains('active')) renderProperties();
+  }
+};
+
+initLiveSupabase();
+</script>
+
+</body>
+</html>
