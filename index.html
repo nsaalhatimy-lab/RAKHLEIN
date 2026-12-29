@@ -1204,6 +1204,8 @@ async function toggleFeaturedBadge(id) {
 }
 
 async function deleteListing(id) {
+  const target = state.properties.find(x => x.id === id);
+  if (!confirm(`Are you sure you want to delete "${target ? target.name : 'this listing'}"? This cannot be undone.`)) return;
   if (window.sb && id.length > 12) {
     const { error } = await window.sb.from('listings').delete().eq('id', id);
     if (error) return notify('Delete failed: ' + error.message);
